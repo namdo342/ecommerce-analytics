@@ -1,0 +1,13 @@
+{
+  "total_orders": 95824,
+  "late_orders": 6381,
+  "late_rate_pct": 6.66,
+  "on_time_poor_review_pct": 9.26,
+  "late_poor_review_pct": 62.37,
+  "excess_poor_review_pp": 53.12,
+  "excess_poor_reviews": 3389,
+  "churn_assumption": 0.3,
+  "avg_order_value": 159.59,
+  "revenue_at_risk": 162273.22,
+  "recoverable_if_late_rate_halved": 81136.61
+}

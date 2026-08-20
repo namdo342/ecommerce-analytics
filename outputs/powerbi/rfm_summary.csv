@@ -1,0 +1,8 @@
+segment,customers,avg_frequency,avg_monetary,total_revenue,avg_review,pct_of_customers,pct_of_revenue
+Champions,15309,1.09,306.26,4688473.02,4.14,16.4,30.4
+At risk,14610,1.07,309.61,4523332.32,4.13,15.65,29.33
+Loyal,18731,1.04,178.42,3341961.78,4.06,20.06,21.67
+Hibernating,22518,1.0,72.7,1636999.43,4.2,24.12,10.61
+New / promising,14417,1.0,54.84,790574.39,4.25,15.44,5.13
+Needs attention,7559,1.0,54.6,412701.09,4.12,8.1,2.68
+Big spender lapsing,214,1.0,133.47,28563.2,4.07,0.23,0.19

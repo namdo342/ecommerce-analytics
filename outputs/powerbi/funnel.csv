@@ -1,0 +1,5 @@
+stage_no,stage,orders,dropped_here,pct_of_all_orders,step_conversion_pct
+1,Order placed,99441,,100.0,
+2,Payment approved,99281,160.0,99.84,99.84
+3,Handed to carrier,97658,1623.0,98.21,98.37
+4,Delivered,96476,1182.0,97.02,98.79
