@@ -84,10 +84,10 @@ cohorts, **0.5%** come back in the month after their first purchase.
 
 ![Cohort retention](outputs/figures/cohort_retention.png)
 
-The triangle is effectively empty past column zero, and that reframes finding
-1. If customers rarely return regardless, "revenue lost to churn" is the wrong
-lens. The review score itself is the asset, because on a marketplace it is
-what the *next* buyer reads.
+The triangle is effectively empty past column zero, and that reframes finding 1
+above. If customers rarely return regardless, "revenue lost to churn" is the
+wrong lens. The review score itself is the asset, because on a marketplace it
+is what the *next* buyer reads.
 
 A note on how this number is computed: an unweighted mean across cohorts gives
 5.2% rather than 0.5%. The 2016 cohorts contain a handful of customers each —
