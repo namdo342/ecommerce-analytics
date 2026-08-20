@@ -1,0 +1,20 @@
+# Raw data is not redistributed - see README for the Kaggle download
+data/raw/*.csv
+data/processed/
+
+# Power BI binary, kept out until it is small enough to commit
+*.pbix
+
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+.vscode/
+.idea/
+
+# Kaggle API credential - never commit this
+kaggle.json
+.kaggle/
+data/_kaggle_tmp/
