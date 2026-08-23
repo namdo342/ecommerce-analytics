@@ -246,7 +246,7 @@ Report pages:
 4. **Impact** — the churn assumption as a what-if parameter driving the
    revenue-at-risk figure live
 
-*(Screenshots and the `.pbix` file to be added.)*
+![Delivery analysis](outputs/powerbi/screenshots/delivery.png)
 
 ## Open threads
 

@@ -3,7 +3,7 @@ data/raw/*.csv
 data/processed/
 
 # Power BI binary, kept out until it is small enough to commit
-*.pbix
+#*.pbix
 
 .venv/
 __pycache__/
