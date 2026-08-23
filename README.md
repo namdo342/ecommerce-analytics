@@ -236,7 +236,6 @@ duplicate reviews and 8 orders marked delivered with no delivery timestamp.
 | `--rebuild` | drop and rebuild the database |
 | `--skip-figures` | data and CSV exports only |
 
-## Power BI report
 
 ## Power BI report
 
