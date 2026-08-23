@@ -144,8 +144,10 @@ own number without touching the rest of the pipeline.
   drop-off is invisible.
 - **No cost or margin data**, so everything is revenue, not contribution. A
   recommendation framed on profit would need seller economics.
-- **Review coverage is high but not complete** — 99.2% of orders carry one,
-  which is unusually good and means non-response bias is a minor concern here.
+- **Review coverage is 99.2%, but non-response is not random.** The 652
+  delivered orders with no review are late at 23.6%, against 6.7% overall. If
+  those customers would have rated poorly, the effect of lateness measured here
+  is understated rather than overstated.
 - **RR and the smaller northern states carry few orders.** Anything cut by
   state below ~300 orders is indicative only; the query filters below 30.
 
@@ -170,6 +172,7 @@ tests/test_analysis.py     14 checks, incl. pandas recomputation
 outputs/
   figures/                 PNGs used above
   powerbi/                 flat CSVs consumed by the report
+  screenshot/
 ```
 
 **Why dates are derived in Python, not SQL.** Every date calculation happens
@@ -235,24 +238,58 @@ duplicate reviews and 8 orders marked delivered with no delivery timestamp.
 
 ## Power BI report
 
-`outputs/powerbi/` holds eight flat CSVs. Load the folder and model
-`fct_orders` as the fact table with the rest as supporting tables.
+## Power BI report
 
-Report pages:
+`outputs/powerbi/` holds the flat CSVs the report reads, the `.pbix` file and
+screenshots. `fct_orders` is the fact table at order grain; the other files are
+pre-aggregated results from the SQL queries and are used directly rather than
+joined, since they sit at a different grain.
 
-1. **Overview** — orders, revenue, AOV, late rate, average review by month
-2. **Delivery** — delay buckets vs review outcome, state map, promise vs actual
-3. **Customers** — cohort triangle and RFM segment breakdown
-4. **Impact** — the churn assumption as a what-if parameter driving the
-   revenue-at-risk figure live
+### Delivery
 
-![Delivery analysis](outputs/powerbi/screenshots/delivery.png)
+![Delivery analysis](outputs/powerbi/screenshot/Delivery.png)
 
-## Open threads
+The headline page. Poor-review rate by arrival bucket, and late-delivery rate
+against the promise buffer by state.
 
-- The buffer finding deserves a regression of late-rate on promised buffer,
-  controlling for distance and basket value. The current cut is descriptive.
-- RJ's poor-review rate is unexplained by timing and worth its own look —
-  seller mix is the obvious first hypothesis.
-- Whether review score predicts a *seller's* future order volume would give
-  the recommendation a second, independent justification.
+### Impact
+
+![Impact](outputs/powerbi/screenshot/Impact.png)
+
+The churn assumption is a slider rather than a constant baked into the report.
+At 30% the exposure is R$162,000; at 10% it is R$54,000. The conclusion that
+late delivery costs real money holds across the range, but the size of the
+number does not — which is the point of showing it.
+
+### Customers
+
+![Customers](outputs/powerbi/screenshot/Customers.png)
+
+Repeat purchase is 3.1%. Champions are 16.4% of customers and 30.4% of
+revenue; At risk — customers who spent well but have not returned — carries
+another 29.4%.
+
+### Overview
+
+![Overview](outputs/powerbi/screenshot/Overview.png)
+
+Volume, revenue, late rate and poor-review rate, filterable by state.
+
+### Reconciling DAX against the pipeline
+
+Every rate on the report is computed over the same population the SQL uses:
+delivered orders that carry a review. Getting there took two corrections worth
+recording.
+
+The first version filtered only on delivery and returned 6.77% against the
+pipeline's 6.66%. The 652-order gap turned out to be delivered orders with no
+review — and those orders are late at 23.6% against 6.7% overall, which is the
+non-response finding noted above.
+
+The second was subtler. Writing `CALCULATE([Poor Review %], delay_days >= 8)`
+returned the unfiltered value, because a boolean filter argument implicitly
+clears existing filters on the same column, so the inner measure's own
+`delay_days` filter overwrote the outer one. Related trap: `BLANK() <= 2`
+evaluates as true in DAX, so a naive `review_score <= 2` counts orders with no
+review as poor ones. Both are fixed by writing the filters flat in a single
+`CALCULATE` rather than nesting.
